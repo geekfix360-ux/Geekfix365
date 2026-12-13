@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reliable computer and technology support for home users and businesses. Request a callback from GeekFix365.">
+  <meta name="theme-color" content="#20252e">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <title>GeekFix365 | Technology Support You Can Trust</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Site header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="GeekFix365 home"><img class="brand-icon" src="assets/logo.png" alt="GeekFix365" width="150" height="48"></a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="menu-toggle-line"></span>
+        <span class="menu-toggle-line"></span>
+        <span class="menu-toggle-line"></span>
+      </button>
+
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="services.html">Services</a>
+        <a href="scam-protection.html">Scam Protection</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a class="button button-small button-secondary nav-phone-link" data-support-phone hidden href="tel:">Call us</a>
+        <a class="button button-small button-primary" href="#full-callback">Request a Call</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero: introduction and contact actions -->
+    <section class="hero section-dark" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Friendly, dependable technology support</p>
+          <h1>Technology problems? <span>We've got you covered.</span></h1>
+          <p class="hero-intro">
+            Get help with computers, Wi-Fi, printers, software and everyday technology.
+            GeekFix365 makes getting support straightforward.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-secondary" data-support-phone hidden href="tel:">Call us</a>
+            <a class="button button-primary" href="#full-callback">Request a Call</a>
+            <a class="button button-outline-light" href="services.html">Explore Services</a>
+          </div>
+          <ul class="trust-points" aria-label="Our service commitments">
+            <li>Clear communication</li>
+            <li>Convenient support</li>
+            <li>Charges explained before work</li>
+          </ul>
+        </div>
+
+        <div class="callback-card hero-quick-card">
+          <p class="card-kicker">Get a call back</p>
+          <h2>How can we help?</h2>
+          <p class="form-intro">Share a few details and we'll get in touch.</p>
+          <form class="callback-form callback-form-quick" data-form-source="Home - Quick Form" action="#" method="post">
+            <div class="form-field">
+              <label for="quick-name">Your name <span aria-hidden="true">*</span></label>
+              <input id="quick-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+              <label for="quick-phone">Phone number <span aria-hidden="true">*</span></label>
+              <input id="quick-phone" name="phone" type="tel" autocomplete="tel" required>
+            </div>
+            <div class="form-field">
+              <label for="quick-state">US state <span aria-hidden="true">*</span></label>
+              <select id="quick-state" name="state" autocomplete="address-level1" required>
+                <option value="">Select your state</option>
+                <option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option>
+                <option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option>
+                <option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option>
+                <option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option>
+                <option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option>
+                <option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option>
+                <option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option>
+                <option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option>
+                <option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option>
+                <option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option>
+                <option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option>
+                <option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option>
+                <option>Wisconsin</option><option>Wyoming</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="quick-problem">What's wrong? <span aria-hidden="true">*</span></label>
+              <select id="quick-problem" name="problem" required>
+                <option value="">Choose a problem</option>
+                <option>Computer support</option><option>Virus &amp; malware help</option>
+                <option>Wi-Fi &amp; networking</option><option>Printers &amp; devices</option>
+                <option>Email &amp; software</option><option>Backup &amp; tune-ups</option>
+                <option>Other / not sure</option>
+              </select>
+            </div>
+            <div class="consent-field">
+              <input id="quick-consent" name="privacy_consent" type="checkbox" required>
+              <label for="quick-consent">I agree to be contacted about this request and have read the <a href="privacy.html" target="_blank" rel="noopener noreferrer">privacy notice</a>.</label>
+            </div>
+            <button class="button button-primary button-full" type="submit">Send Callback Request <span aria-hidden="true">↗</span></button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+          <p class="trust-note">For personal devices · No passwords needed · Charges explained before work</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services overview -->
+    <section class="section section-light" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow eyebrow-orange">How we can help</p>
+          <h2>Technology support for everyday life</h2>
+          <p>Practical help for the devices and services you rely on at home.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">⌘</div>
+            <h3>Computer &amp; Laptop Support</h3>
+            <p>Help with slow computers, startup issues, errors and everyday PC or Mac problems.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">⚙</div>
+            <h3>Software Troubleshooting</h3>
+            <p>Assistance with software setup, updates, email applications and common software issues.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">⌁</div>
+            <h3>Internet &amp; Wi-Fi</h3>
+            <p>Help investigating connection problems, weak Wi-Fi coverage and router setup.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">▣</div>
+            <h3>Printers &amp; Devices</h3>
+            <p>Support setting up printers, scanners and other connected home devices.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">↗</div>
+            <h3>Device Setup</h3>
+            <p>Guidance for configuring new computers, phones, tablets and accessories.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">◎</div>
+            <h3>Remote Support</h3>
+            <p>Where appropriate, get help remotely without having to arrange an in-person visit.</p>
+          </article>
+        </div>
+        <div class="section-action">
+          <a class="button button-secondary" href="services.html">View All Services</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scam protection -->
+    <section class="section section-tint" id="scam-protection">
+      <div class="container feature-grid">
+        <div class="feature-visual scam-visual" aria-hidden="true">
+          <div class="shield-mark">✓</div>
+          <span>Stay alert. Stay informed.</span>
+        </div>
+        <div class="feature-content">
+          <p class="eyebrow eyebrow-orange">Extra peace of mind</p>
+          <h2>Feel more confident online with Scam Protection</h2>
+          <p>
+            Online scams can be confusing and convincing. Our planned subscription-based
+            Scam Protection service will help customers better recognize suspicious
+            messages, calls and online activity, and understand what steps to take.
+          </p>
+          <a class="text-link" href="scam-protection.html">Explore Scam Protection <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why choose us -->
+    <section class="section section-light" id="why-geekfix365">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow eyebrow-orange">The GeekFix365 difference</p>
+          <h2>Support should feel simple</h2>
+          <p>We want every customer to understand what happens next and feel comfortable asking for help.</p>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit-item">
+            <h3>Professional assistance</h3>
+            <p>Thoughtful troubleshooting focused on understanding the issue.</p>
+          </article>
+          <article class="benefit-item">
+            <h3>Convenient support</h3>
+            <p>A straightforward way to request help with the technology you use every day.</p>
+          </article>
+          <article class="benefit-item">
+            <h3>Clear communication</h3>
+            <p>We aim to explain the issue, possible next steps and charges before work begins.</p>
+          </article>
+          <article class="benefit-item">
+            <h3>Customer-focused service</h3>
+            <p>Support shaped around your needs, your questions and your comfort level.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section section-dark" id="how-it-works">
+      <div class="container">
+        <div class="section-heading section-heading-light">
+          <p class="eyebrow">A straightforward process</p>
+          <h2>Getting help is easy</h2>
+          <p>Four simple steps to get your support request moving.</p>
+        </div>
+        <ol class="steps-grid">
+          <li><span class="step-number">01</span><h3>Send a request</h3><p>Tell us how to reach you and briefly describe the issue.</p></li>
+          <li><span class="step-number">02</span><h3>We contact you</h3><p>We'll follow up using the contact details you provide.</p></li>
+          <li><span class="step-number">03</span><h3>Understand the issue</h3><p>We'll discuss what's happening and what kind of help may be suitable.</p></li>
+          <li><span class="step-number">04</span><h3>Discuss next steps</h3><p>We'll explain the proposed support and applicable charges before work begins.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Full callback form -->
+    <section class="section section-tint" id="full-callback">
+      <div class="container full-form-layout">
+        <div class="full-form-intro">
+          <p class="eyebrow eyebrow-orange">We're ready to listen</p>
+          <h2>Tell us what you need help with</h2>
+          <p>Share a few details and request a callback. Providing an email address or preferred callback time is optional.</p>
+          <p class="form-reassurance">Please do not include passwords, payment card details or other sensitive information in your description.</p>
+        </div>
+
+        <div class="callback-card callback-card-wide">
+          <form class="callback-form callback-form-full" data-form-source="Home" action="#" method="post">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="full-name">Your name <span aria-hidden="true">*</span></label>
+                <input id="full-name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="form-field">
+                <label for="full-phone">Phone number <span aria-hidden="true">*</span></label>
+                <input id="full-phone" name="phone" type="tel" autocomplete="tel" required>
+              </div>
+              <div class="form-field">
+                <label for="full-email">Email address <span class="optional">(optional)</span></label>
+                <input id="full-email" name="email" type="email" autocomplete="email">
+              </div>
+              <div class="form-field">
+                <label for="full-state">US state <span aria-hidden="true">*</span></label>
+                <select id="full-state" name="state" autocomplete="address-level1" required>
+                  <option value="">Select your state</option>
+                  <option>Alabama</option><option>Alaska</option><option>Arizona</option>
+                  <option>Arkansas</option><option>California</option><option>Colorado</option>
+                  <option>Connecticut</option><option>Delaware</option><option>Florida</option>
+                  <option>Georgia</option><option>Hawaii</option><option>Idaho</option>
+                  <option>Illinois</option><option>Indiana</option><option>Iowa</option>
+                  <option>Kansas</option><option>Kentucky</option><option>Louisiana</option>
+                  <option>Maine</option><option>Maryland</option><option>Massachusetts</option>
+                  <option>Michigan</option><option>Minnesota</option><option>Mississippi</option>
+                  <option>Missouri</option><option>Montana</option><option>Nebraska</option>
+                  <option>Nevada</option><option>New Hampshire</option><option>New Jersey</option>
+                  <option>New Mexico</option><option>New York</option><option>North Carolina</option>
+                  <option>North Dakota</option><option>Ohio</option><option>Oklahoma</option>
+                  <option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option>
+                  <option>South Carolina</option><option>South Dakota</option><option>Tennessee</option>
+                  <option>Texas</option><option>Utah</option><option>Vermont</option>
+                  <option>Virginia</option><option>Washington</option><option>West Virginia</option>
+                  <option>Wisconsin</option><option>Wyoming</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="full-timezone">Your timezone <span aria-hidden="true">*</span></label>
+                <select id="full-timezone" name="timezone" required>
+                  <option value="">Select your timezone</option>
+                  <option>Eastern</option><option>Central</option><option>Mountain</option>
+                  <option>Pacific</option><option>Alaska</option><option>Hawaii</option>
+                  <option>Other / not sure</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="full-device">Device <span aria-hidden="true">*</span></label>
+                <select id="full-device" name="device" required>
+                  <option value="">Select your device</option>
+                  <option>Windows PC / laptop</option>
+                  <option>Mac / MacBook</option>
+                  <option>Printer / scanner</option>
+                  <option>Router / home Wi-Fi</option>
+                  <option>Phone / tablet</option>
+                  <option>Other / not sure</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="full-problem">Problem <span aria-hidden="true">*</span></label>
+                <select id="full-problem" name="problem" required>
+                  <option value="">Select a problem</option>
+                  <option>Computer support</option>
+                  <option>Virus &amp; malware help</option>
+                  <option>Wi-Fi &amp; networking</option>
+                  <option>Printers &amp; devices</option>
+                  <option>Email &amp; software</option>
+                  <option>Backup &amp; tune-ups</option>
+                  <option>Other / not sure</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="full-callback-time">Preferred callback time <span class="optional">(optional)</span></label>
+                <input id="full-callback-time" name="preferred_callback_time" type="text" placeholder="e.g. Weekdays after 3 PM">
+              </div>
+              <div class="form-field form-field-full">
+                <label for="full-description">Describe the problem <span aria-hidden="true">*</span></label>
+                <textarea id="full-description" name="description" rows="5" required placeholder="Tell us what is happening and when it started. Please do not include passwords or payment details."></textarea>
+              </div>
+            </div>
+
+            <div class="consent-field">
+              <input id="full-consent" name="privacy_consent" type="checkbox" required>
+              <label for="full-consent">
+                I request contact about this enquiry and have read the
+                <a href="privacy.html" target="_blank" rel="noopener noreferrer">privacy notice</a>.
+              </label>
+            </div>
+            <p class="consent-note">This does not subscribe me to marketing.</p>
+            <button class="button button-primary" type="submit">Request a Callback <span aria-hidden="true">↗</span></button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="index.html" aria-label="GeekFix365 home"><img class="brand-icon" src="assets/logo.png" alt="GeekFix365" width="150" height="48"></a>
+        <p>Friendly, dependable technology support for home users and businesses.</p>
+      </div>
+
+      <div class="footer-column">
+        <h2>Explore</h2>
+        <a href="services.html">Services</a>
+        <a href="scam-protection.html">Scam Protection</a>
+        <a href="about.html">About Us</a>
+      </div>
+
+      <div class="footer-column">
+        <h2>Information</h2>
+        <a href="contact.html">Contact Us</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+
+      <div class="footer-column">
+        <h2>Get support</h2>
+        <p>Need help with your technology?</p>
+        <a data-support-email hidden href="mailto:"></a>
+        <a class="footer-cta" href="#full-callback">Request a Call ↗</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> GeekFix365. All rights reserved.</p>
+      <p>Technology support made simpler.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>

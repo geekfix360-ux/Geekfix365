@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact GeekFix365 and request a callback for computer, Wi-Fi, printer and technology support.">
+  <meta name="theme-color" content="#20252e">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <title>Contact Us | GeekFix365</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <!-- Site header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="GeekFix365 home"><img class="brand-icon" src="assets/logo.png" alt="GeekFix365" width="150" height="48"></a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="menu-toggle-line"></span>
+        <span class="menu-toggle-line"></span>
+        <span class="menu-toggle-line"></span>
+      </button>
+
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="scam-protection.html">Scam Protection</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <a class="button button-small button-secondary nav-phone-link" data-support-phone hidden href="tel:">Call us</a>
+        <a class="button button-small button-primary" href="contact.html#full-callback">Request a Call</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero hero-inner-page section-dark">
+      <div class="container">
+        <p class="eyebrow">Contact GeekFix365</p>
+        <h1>Tell us how we can help</h1>
+        <p class="hero-intro">Request a callback and share a few details about your technology issue. We'll use the information you provide to follow up about this enquiry.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#full-callback">Request a Callback</a>
+          <a class="button button-outline-light" href="services.html">Explore Services</a>
+        </div>
+      </div>
+    </section>
+    <!-- Full callback form -->
+    <section class="section section-tint" id="full-callback">
+      <div class="container full-form-layout">
+        <div class="full-form-intro">
+          <p class="eyebrow eyebrow-orange">We're ready to listen</p>
+          <h2>Tell us what you need help with</h2>
+          <p>Share a few details and request a callback. Providing an email address or preferred callback time is optional.</p>
+          <p class="form-reassurance">Please do not include passwords, payment card details or other sensitive information in your description.</p>
+        </div>
+
+        <div class="callback-card callback-card-wide">
+          <form class="callback-form callback-form-full" data-form-source="Contact" action="#" method="post">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="full-name">Your name <span aria-hidden="true">*</span></label>
+                <input id="full-name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="form-field">
+                <label for="full-phone">Phone number <span aria-hidden="true">*</span></label>
+                <input id="full-phone" name="phone" type="tel" autocomplete="tel" required>
+              </div>
+              <div class="form-field">
+                <label for="full-email">Email address <span class="optional">(optional)</span></label>
+                <input id="full-email" name="email" type="email" autocomplete="email">
+              </div>
+              <div class="form-field">
+                <label for="full-state">US state <span aria-hidden="true">*</span></label>
+                <select id="full-state" name="state" autocomplete="address-level1" required>
+                  <option value="">Select your state</option>
+                  <option>Alabama</option><option>Alaska</option><option>Arizona</option>
+                  <option>Arkansas</option><option>California</option><option>Colorado</option>
+                  <option>Connecticut</option><option>Delaware</option><option>Florida</option>
+                  <option>Georgia</option><option>Hawaii</option><option>Idaho</option>
+                  <option>Illinois</option><option>Indiana</option><option>Iowa</option>
+                  <option>Kansas</option><option>Kentucky</option><option>Louisiana</option>
+                  <option>Maine</option><option>Maryland</option><option>Massachusetts</option>
+                  <option>Michigan</option><option>Minnesota</option><option>Mississippi</option>
+                  <option>Missouri</option><option>Montana</option><option>Nebraska</option>
+                  <option>Nevada</option><option>New Hampshire</option><option>New Jersey</option>
+                  <option>New Mexico</option><option>New York</option><option>North Carolina</option>
+                  <option>North Dakota</option><option>Ohio</option><option>Oklahoma</option>
+                  <option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option>
+                  <option>South Carolina</option><option>South Dakota</option><option>Tennessee</option>
+                  <option>Texas</option><option>Utah</option><option>Vermont</option>
+                  <option>Virginia</option><option>Washington</option><option>West Virginia</option>
+                  <option>Wisconsin</option><option>Wyoming</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="full-timezone">Your timezone <span aria-hidden="true">*</span></label>
+                <select id="full-timezone" name="timezone" required>
+                  <option value="">Select your timezone</option>
+                  <option>Eastern</option><option>Central</option><option>Mountain</option>
+                  <option>Pacific</option><option>Alaska</option><option>Hawaii</option>
+                  <option>Other / not sure</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="full-device">Device <span aria-hidden="true">*</span></label>
+                <select id="full-device" name="device" required>
+                  <option value="">Select your device</option>
+                  <option>Windows PC / laptop</option>
+                  <option>Mac / MacBook</option>
+                  <option>Printer / scanner</option>
+                  <option>Router / home Wi-Fi</option>
+                  <option>Phone / tablet</option>
+                  <option>Other / not sure</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="full-problem">Problem <span aria-hidden="true">*</span></label>
+                <select id="full-problem" name="problem" required>
+                  <option value="">Select a problem</option>
+                  <option>Computer support</option>
+                  <option>Virus &amp; malware help</option>
+                  <option>Wi-Fi &amp; networking</option>
+                  <option>Printers &amp; devices</option>
+                  <option>Email &amp; software</option>
+                  <option>Backup &amp; tune-ups</option>
+                  <option>Other / not sure</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="full-callback-time">Preferred callback time <span class="optional">(optional)</span></label>
+                <input id="full-callback-time" name="preferred_callback_time" type="text" placeholder="e.g. Weekdays after 3 PM">
+              </div>
+              <div class="form-field form-field-full">
+                <label for="full-description">Describe the problem <span aria-hidden="true">*</span></label>
+                <textarea id="full-description" name="description" rows="5" required placeholder="Tell us what is happening and when it started. Please do not include passwords or payment details."></textarea>
+              </div>
+            </div>
+
+            <div class="consent-field">
+              <input id="full-consent" name="privacy_consent" type="checkbox" required>
+              <label for="full-consent">
+                I request contact about this enquiry and have read the
+                <a href="privacy.html" target="_blank" rel="noopener noreferrer">privacy notice</a>.
+              </label>
+            </div>
+            <p class="consent-note">This does not subscribe me to marketing.</p>
+            <button class="button button-primary" type="submit">Request a Callback <span aria-hidden="true">↗</span></button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="index.html" aria-label="GeekFix365 home"><img class="brand-icon" src="assets/logo.png" alt="GeekFix365" width="150" height="48"></a>
+        <p>Friendly, dependable technology support for home users and businesses.</p>
+      </div>
+
+      <div class="footer-column">
+        <h2>Explore</h2>
+        <a href="services.html">Services</a>
+        <a href="scam-protection.html">Scam Protection</a>
+        <a href="about.html">About Us</a>
+      </div>
+
+      <div class="footer-column">
+        <h2>Information</h2>
+        <a href="contact.html">Contact Us</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+
+      <div class="footer-column">
+        <h2>Get support</h2>
+        <p>Need help with your technology?</p>
+        <a data-support-email hidden href="mailto:"></a>
+        <a class="footer-cta" href="contact.html#full-callback">Request a Callback ↗</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> GeekFix365. All rights reserved.</p>
+      <p>Technology support made simpler.</p>
+    </div>
+  </footer>
+  <script src="js/script.js" defer></script>
+</body>
+</html>
