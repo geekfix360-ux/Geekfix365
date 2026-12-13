@@ -1,24 +1,97 @@
 /**
- * GeekFix365 Google Sheets receiver.
- * 1) Open the target spreadsheet > Extensions > Apps Script.
- * 2) Paste this file, set SHEET_ID and SHARED_SECRET below.
- * 3) Deploy as a Web app; Execute as Me; access: Anyone.
- * Keep the shared secret private and put the same value in backend/.env.
+ * GeekFix365 direct Google Sheets receiver for GitHub Pages.
+ *
+ * Deploy as a Web app:
+ *   Execute as: Me
+ *   Who has access: Anyone
+ *
+ * The endpoint is public because the static website cannot keep a
+ * server-side secret. A honeypot and server-side validation reduce
+ * basic spam, but this is not equivalent to authenticated backend access.
  */
-const SHEET_ID = 'PASTE_GOOGLE_SHEET_ID_HERE';
+const SHEET_ID = '1Bi-SfMkJshefEl3w-8rRbkC8rqqf1X6APNlU6XAV2Dw';
 const SHEET_NAME = 'Callback Requests';
-const SHARED_SECRET = 'REPLACE_WITH_A_LONG_RANDOM_SECRET';
+
+const HEADERS = [
+  'Submitted At',
+  'Source',
+  'Name',
+  'Phone',
+  'Email',
+  'US State',
+  'Timezone',
+  'Device',
+  'Problem',
+  'Preferred Callback Time',
+  'Description',
+  'Privacy Consent'
+];
 
 function doPost(e) {
   try {
     const body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
-    if (!SHARED_SECRET || body.secret !== SHARED_SECRET) return output({ ok:false, error:'Unauthorized' });
-    const r = body.record || {};
-    const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SHEET_NAME)
-      || SpreadsheetApp.openById(SHEET_ID).insertSheet(SHEET_NAME);
-    if (sheet.getLastRow() === 0) sheet.appendRow(['Submitted At','Source','Name','Phone','Email','US State','Timezone','Device','Problem','Preferred Callback Time','Description','Privacy Consent']);
-    sheet.appendRow([r.submittedAt || new Date().toISOString(), r.formSource || '', r.name || '', r.phone || '', r.email || '', r.state || '', r.timezone || '', r.device || '', r.problem || '', r.preferredCallbackTime || '', r.description || '', r.privacyConsent === true ? 'Yes' : 'No']);
-    return output({ ok:true });
-  } catch (err) { return output({ ok:false, error:String(err) }); }
+
+    // Quietly accept honeypot submissions without storing them.
+    if (String(body.website || '').trim()) {
+      return output({ ok: true });
+    }
+
+    const r = body.record || body;
+    const name = clean(r.name, 120);
+    const phone = clean(r.phone, 50);
+    const state = clean(r.state, 80);
+    const problem = clean(r.problem, 120);
+    const consent = r.privacyConsent === true || r.privacy_consent === 'on';
+
+    if (!name || !phone || !state || !problem || !consent) {
+      return output({ ok: false, error: 'Please complete the required fields and accept the privacy notice.' });
+    }
+
+    const lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      const spreadsheet = SpreadsheetApp.openById(SHEET_ID);
+      const sheet = spreadsheet.getSheetByName(SHEET_NAME) || spreadsheet.insertSheet(SHEET_NAME);
+
+      if (sheet.getLastRow() === 0) {
+        sheet.appendRow(HEADERS);
+        sheet.setFrozenRows(1);
+      }
+
+      sheet.appendRow([
+        new Date(),
+        clean(r.formSource || r.source, 100),
+        name,
+        phone,
+        clean(r.email, 160),
+        state,
+        clean(r.timezone, 80),
+        clean(r.device, 120),
+        problem,
+        clean(r.preferredCallbackTime || r.preferred_callback_time, 160),
+        clean(r.description, 2000),
+        'Yes'
+      ]);
+    } finally {
+      lock.releaseLock();
+    }
+
+    return output({ ok: true });
+  } catch (err) {
+    console.error(err);
+    return output({ ok: false, error: 'Unable to save the callback request.' });
+  }
 }
-function output(value) { return ContentService.createTextOutput(JSON.stringify(value)).setMimeType(ContentService.MimeType.JSON); }
+
+function clean(value, maxLength) {
+  let text = String(value == null ? '' : value).trim().slice(0, maxLength);
+  // Prevent user-submitted values from being interpreted as spreadsheet formulas.
+  if (/^[=+@\\-]/.test(text)) text = "'" + text;
+  return text;
+}
+
+function output(value) {
+  return ContentService
+    .createTextOutput(JSON.stringify(value))
+    .setMimeType(ContentService.MimeType.JSON);
+}
