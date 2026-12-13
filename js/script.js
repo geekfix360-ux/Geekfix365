@@ -48,6 +48,8 @@
   if (year) year.textContent = String(new Date().getFullYear());
 
   document.querySelectorAll('.callback-form').forEach((form) => {
+    // Lightweight timing signal for server-side spam screening; not authentication.
+    form.dataset.formStartedAt = String(Date.now());
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const status = form.querySelector('.form-status');
@@ -59,6 +61,7 @@
       record.preferredCallbackTime = record.preferred_callback_time || '';
       record.privacyConsent = data.get('privacy_consent') === 'on';
       record.formSource = form.dataset.formSource || 'Website';
+      record.formStartedAt = form.dataset.formStartedAt || '';
       try {
         // A hidden honeypot catches basic automated spam. It is not a secret.
         let honeypot = form.querySelector('input[name="website"]');
@@ -76,9 +79,8 @@
           form.appendChild(honeypot);
         }
 
-        // text/plain is a CORS "simple request", avoiding an OPTIONS preflight.
-        // no-cors makes the response unreadable, so the browser cannot verify
-        // the Apps Script's JSON result; we can only detect a network failure.
+        // Apps Script's response is unreadable in no-cors mode. A resolved
+        // request does not prove the lead was accepted or stored.
         await fetch('https://script.google.com/macros/s/AKfycbziv4DHMe_Q0Fvcc-Qm5F8FafBmmDqUZwOoTccA3xyc6T8E080zAFBhBhKfuyy3Y3aJZw/exec', {
           method: 'POST',
           mode: 'no-cors',
@@ -87,8 +89,8 @@
           body: JSON.stringify({ record, website: honeypot.value })
         });
 
-        form.reset();
-        if (status) status.textContent = 'Your request has been sent. We will contact you using the details you provided.';
+        // Keep entered data and avoid claiming success: the server response is opaque.
+        if (status) status.textContent = 'Your request was sent, but we could not verify that it was saved. Please call us if you do not hear from us.';
       } catch (error) {
         if (status) status.textContent = 'We could not send your request. Please try again or call us.';
       } finally {
