@@ -60,15 +60,37 @@
       record.privacyConsent = data.get('privacy_consent') === 'on';
       record.formSource = form.dataset.formSource || 'Website';
       try {
-        const response = await fetch('/api/callback', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(record)
+        // A hidden honeypot catches basic automated spam. It is not a secret.
+        let honeypot = form.querySelector('input[name="website"]');
+        if (!honeypot) {
+          honeypot = document.createElement('input');
+          honeypot.type = 'text';
+          honeypot.name = 'website';
+          honeypot.autocomplete = 'off';
+          honeypot.tabIndex = -1;
+          honeypot.setAttribute('aria-hidden', 'true');
+          honeypot.style.position = 'absolute';
+          honeypot.style.left = '-10000px';
+          honeypot.style.width = '1px';
+          honeypot.style.height = '1px';
+          form.appendChild(honeypot);
+        }
+
+        // text/plain is a CORS "simple request", avoiding an OPTIONS preflight.
+        // no-cors makes the response unreadable, so the browser cannot verify
+        // the Apps Script's JSON result; we can only detect a network failure.
+        await fetch('https://script.google.com/macros/s/AKfycbziv4DHMe_Q0Fvcc-Qm5F8FafBmmDqUZwOoTccA3xyc6T8E080zAFBhBhKfuyy3Y3aJZw/exec', {
+          method: 'POST',
+          mode: 'no-cors',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: JSON.stringify({ record, website: honeypot.value })
         });
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok || result.ok !== true) throw new Error(result.error || 'Unable to send your request. Please try again.');
+
         form.reset();
-        if (status) status.textContent = 'Thank you. Your callback request has been received.';
+        if (status) status.textContent = 'Your request has been sent. We will contact you using the details you provided.';
       } catch (error) {
-        if (status) status.textContent = error.message || 'Something went wrong. Please try again.';
+        if (status) status.textContent = 'We could not send your request. Please try again or call us.';
       } finally {
         if (submit) submit.disabled = false;
       }
