@@ -50,6 +50,20 @@
   document.querySelectorAll('.callback-form').forEach((form) => {
     // Lightweight timing signal for server-side spam screening; not authentication.
     form.dataset.formStartedAt = String(Date.now());
+
+    // Install the honeypot before FormData is collected on submit.
+    const honeypot = document.createElement('input');
+    honeypot.type = 'text';
+    honeypot.name = 'website';
+    honeypot.autocomplete = 'off';
+    honeypot.tabIndex = -1;
+    honeypot.setAttribute('aria-hidden', 'true');
+    honeypot.style.position = 'absolute';
+    honeypot.style.left = '-10000px';
+    honeypot.style.width = '1px';
+    honeypot.style.height = '1px';
+    form.appendChild(honeypot);
+
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const status = form.querySelector('.form-status');
@@ -63,22 +77,6 @@
       record.formSource = form.dataset.formSource || 'Website';
       record.formStartedAt = form.dataset.formStartedAt || '';
       try {
-        // A hidden honeypot catches basic automated spam. It is not a secret.
-        let honeypot = form.querySelector('input[name="website"]');
-        if (!honeypot) {
-          honeypot = document.createElement('input');
-          honeypot.type = 'text';
-          honeypot.name = 'website';
-          honeypot.autocomplete = 'off';
-          honeypot.tabIndex = -1;
-          honeypot.setAttribute('aria-hidden', 'true');
-          honeypot.style.position = 'absolute';
-          honeypot.style.left = '-10000px';
-          honeypot.style.width = '1px';
-          honeypot.style.height = '1px';
-          form.appendChild(honeypot);
-        }
-
         // Apps Script's response is unreadable in no-cors mode. A resolved
         // request does not prove the lead was accepted or stored.
         await fetch('https://script.google.com/macros/s/AKfycbziv4DHMe_Q0Fvcc-Qm5F8FafBmmDqUZwOoTccA3xyc6T8E080zAFBhBhKfuyy3Y3aJZw/exec', {
