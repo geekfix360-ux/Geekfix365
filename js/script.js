@@ -38,7 +38,7 @@
     });
   };
   fetch('/api/site-config').then((response) => response.ok ? response.json() : {}).then((settings) => {
-    config.phone = settings.phone || '';
+    config.phone = window.GEEKFIX_PHONE || settings.phone || '';
     config.email = settings.email || '';
     setPhone(config.phone);
     setEmail(config.email);
