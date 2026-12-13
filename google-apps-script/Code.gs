@@ -39,12 +39,11 @@ function doPost(e) {
     const r = body.record || body;
     const name = clean(r.name, 120);
     const phone = clean(r.phone, 50);
-    const email = clean(r.email, 160);
     const state = clean(r.state, 80);
     const problem = clean(r.problem, 120);
     const consent = r.privacyConsent === true || r.privacy_consent === 'on';
 
-    if (!name || !phone || !email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || !state || !problem || !consent) {
+    if (!name || !phone || !state || !problem || !consent) {
       return output({ ok: false, error: 'Please complete the required fields and accept the privacy notice.' });
     }
 
