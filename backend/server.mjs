@@ -45,7 +45,23 @@ const server = http.createServer(async (req, res) => {
     }
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') return sendJson(res, 405, { ok:false, error:'Method not allowed' });
-  let requested = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
+  let requested;
+  try {
+    requested = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
+  } catch {
+    return sendJson(res, 400, { ok:false, error:'Invalid path' });
+  }
+
+  // Never serve hidden files, environment files, credentials, or private keys.
+  const segments = requested.split('/').filter(Boolean);
+  const blockedSegment = segments.some((segment) =>
+    segment.startsWith('.') ||
+    /^\\.env(?:\\.|$)/i.test(segment) ||
+    /^(?:credentials|service-account|secrets)(?:[-_.].*)?\\.json$/i.test(segment) ||
+    /\\.(?:pem|key|p12|pfx)$/i.test(segment)
+  );
+  if (blockedSegment) return sendJson(res, 404, { ok:false, error:'Not found' });
+
   const resolved = path.resolve(root, `.${requested}`);
   if (!resolved.startsWith(root + path.sep) && resolved !== root) return sendJson(res, 403, { ok:false });
   try {
