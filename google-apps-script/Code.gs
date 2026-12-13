@@ -30,7 +30,7 @@ function doPost(e) {
     const source = clean(r.formSource || r.source, 100);
     const isQuickForm = source === 'Home - Quick Form';
     const consent = r.privacyConsent === true || r.privacy_consent === 'on';
-    const emailValid = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     const startedAt = Number(r.formStartedAt || 0);
     const elapsedMs = Date.now() - startedAt;
 
@@ -91,7 +91,7 @@ function doPost(e) {
 function clean(value, maxLength) {
   let text = String(value == null ? '' : value).trim().slice(0, maxLength);
   // Prevent user input from being interpreted as a spreadsheet formula.
-  if (/^[=+@\\-]/.test(text)) text = "'" + text;
+  if (/^[=+@\-]/.test(text)) text = "'" + text;
   return text;
 }
 
